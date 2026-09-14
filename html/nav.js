@@ -38,6 +38,10 @@ var AY_PAGES = [
   /* ---------- ภาพรวม / Site View ---------- */
   { f:'process-flow.html', t:'Flow การทำงาน (Requirement → Work Product)', g:'overview', s:'all', b:'process-flow',
     d:'ขั้นตอนทำงานตั้งแต่รับ requirement จนส่งมอบ · 13 ขั้น 3 Gate 4 ลูป · ใครทำอะไร · ได้ work product อะไร' },
+  { f:'process-flow-client.html', t:'Flow การทำงาน (ฉบับส่งลูกค้า)', g:'overview', s:'all', b:'process-flow-client',
+    d:'8 ขั้นตอน 3 จุดลงนาม เขียนจากมุมลูกค้า: ทีมทำอะไร · รพ. ต้องช่วยอะไร · ได้อะไร · ส่งด้วยลิงก์ ?client=1 เพื่อซ่อนเมนูภายใน' },
+  { f:'process-flow-slide.html', t:'Flow การทำงาน (สไลด์)', g:'overview', s:'all', b:'process-flow-slide', k:'slide',
+    d:'ภาพรวมกระบวนการ 8 ขั้น 3 จุดลงนาม ในสไลด์ 16:9 หน้าเดียว · มี PNG ให้วางใน PowerPoint (process-flow-slide.png)' },
   { f:'dtwu.html', t:'DTWU / วลัยลักษณ์', g:'overview', s:'dtwu', b:'site',
     d:'หน้ารวมของ DTWU — Gantt สไลด์ · Checklist · เอกสารส่งมอบ เฉพาะไซต์นี้' },
   { f:'msm.html', t:'เมืองสมุทร (ปู่เจ้าฯ + ปากน้ำ)', g:'overview', s:'msm', b:'site',

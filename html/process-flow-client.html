@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เราทำงานอย่างไร — จากความต้องการของท่าน สู่ระบบที่ใช้งานจริง</title>
+<link rel="stylesheet" href="style.css">
+<script>
+/* โหมดส่งลูกค้า: เปิดด้วย ?client=1 จะซ่อนเมนูภายใน / breadcrumb / กล่องหมายเหตุภายในทั้งหมด */
+window.AY_CLIENT = /[?&]client\b/.test(location.search);
+window.AY_NO_BAR = window.AY_CLIENT;
+if (window.AY_CLIENT) document.documentElement.className += ' client';
+</script>
+<style>
+/* CSS เฉพาะหน้านี้ — ส่วนกลางอยู่ที่ style.css */
+:root{--sign:#c9821a;--sign-bg:#fffdf7;--sign-hd:#fdf4e3;--loop:#c0504d;--ok:#2e7d4f;--prop:#7b4fa8}
+
+/* ซ่อนของภายในเมื่อเป็นโหมดลูกค้า หรือตอนพิมพ์ */
+html.client .internal,html.client .bc{display:none!important}
+@media print{.internal,.bc,.ay-nav{display:none!important}}
+
+/* กล่องหมายเหตุภายใน (ทีมเห็น ลูกค้าไม่เห็น) */
+.internal{background:#f4edfb;border:1px dashed var(--prop);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#4a2c6b}
+.internal b{color:#5a3580}
+.internal code{background:#fff;border:1px solid #d9c9ea;border-radius:4px;padding:0 5px;font-family:"Cascadia Code","Consolas",monospace;font-size:12px}
+.prop{display:inline-block;background:var(--prop);color:#fff;border-radius:5px;font-size:10.5px;font-weight:700;padding:1px 7px;margin-left:6px;vertical-align:middle}
+html.client .prop{display:none}
+
+/* ภาพรวม */
+.svgwrap{overflow-x:auto;background:#fbfdfd;border:1px solid var(--line);border-radius:12px;padding:8px}
+.svgwrap svg{display:block;min-width:1000px}
+
+/* หลักการ */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pr{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#f7fafa}
+.pr .ic{font-size:26px;line-height:1}
+.pr h3{margin:6px 0 4px;font-size:15px}
+.pr p{margin:0;font-size:13px;color:var(--muted)}
+
+/* การ์ดขั้นตอน */
+.stage{border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:12px;background:#fff;margin:12px 0;overflow:hidden}
+.stage.sign{border-left-color:var(--sign);background:var(--sign-bg)}
+.stage.pre{border-left-color:#8fa3b1}
+.stage > .hd{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:#f3f7f7;flex-wrap:wrap}
+.stage.sign > .hd{background:var(--sign-hd)}
+.stage.pre > .hd{background:#f1f4f6}
+.stage .num{background:var(--primary);color:#fff;font-weight:800;font-size:15px;border-radius:9px;min-width:52px;text-align:center;padding:5px 8px;line-height:1.35;flex:none}
+.stage.sign .num{background:var(--sign)} .stage.pre .num{background:#8fa3b1}
+.stage .ttl{flex:1;min-width:230px}
+.stage .ttl h3{margin:0;font-size:16.5px;color:var(--primary-dark)}
+.stage.sign .ttl h3{color:#8a5a10}
+.stage .ttl .en{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stage .goal{font-size:12.5px;color:var(--muted);text-align:right;flex:none;max-width:260px}
+.stage .goal b{color:var(--primary-dark);display:block}
+.io{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0}
+.io > div{padding:12px 16px;border-top:1px solid var(--line)}
+.io > div + div{border-left:1px solid var(--line)}
+.io h4{margin:0 0 6px;font-size:12px;letter-spacing:.3px;color:var(--muted)}
+.io .ask{background:#fbf8f2}.io .ask h4{color:#8a5a10}
+.io .out{background:#f4faf6}.io .out h4{color:var(--ok)}
+.io ul{margin:0;padding-left:17px;font-size:13px}
+.io li{margin:3px 0}
+.dod{padding:9px 16px;border-top:1px dashed var(--line);font-size:12.5px;background:#fafcfc}
+.dod b{color:var(--primary-dark)}
+.stage.sign .dod b{color:#8a5a10}
+@media(max-width:820px){.io{grid-template-columns:1fr}.io > div + div{border-left:0}.stage .goal{text-align:left;max-width:none}}
+
+/* ตาราง / กล่อง */
+td.c{text-align:center;white-space:nowrap}
+.signbox{background:var(--sign-hd);border-left:4px solid var(--sign);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:13.5px}
+.signbox b{color:#8a5a10}
+.loopbox{background:#fdf0ef;border-left:4px solid var(--loop);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:13.5px}
+.loopbox b{color:#a5403c}
+.crflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12.5px}
+.crflow span{background:#fff;border:1px solid #e6b8b6;border-radius:8px;padding:4px 10px}
+.crflow i{color:#a5403c;font-style:normal;font-weight:700}
+.sig{display:inline-block;background:var(--sign);color:#fff;border-radius:5px;font-size:11px;font-weight:700;padding:1px 7px}
+.docs td:first-child{white-space:nowrap}
+@media print{.wrap{padding:0}body{font-size:11.5px}.stage,.pr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="ay-nav"></div>
+<div class="bc"><a href="../index.html">🏠 หน้าแรก</a> · <a href="process-flow.html">Flow การทำงาน (ฉบับทีม)</a> · <b>Flow การทำงาน (ฉบับส่งลูกค้า)</b></div>
+
+<div class="internal">
+  <b>หมายเหตุภายใน (ลูกค้าไม่เห็นกล่องนี้):</b> หน้านี้คือ Flow ฉบับอธิบายลูกค้า — เนื้อหาเดียวกับ
+  <a href="process-flow.html">Flow ฉบับทีม</a> แต่ตัดศัพท์ภายใน (Jira · PO 2 ฝ่าย · Core/Branch) ออก และเขียนจากมุม "ท่านจะได้อะไร / ต้องช่วยอะไร"<br>
+  ส่งให้ลูกค้าด้วยลิงก์ <code>process-flow-client.html?client=1</code> (ซ่อนเมนูภายในและกล่องนี้) หรือสั่งพิมพ์เป็น PDF ได้เลย ·
+  ป้าย <span class="prop" style="margin:0">ข้อเสนอเพิ่ม</span> = ส่วนที่เสนอเพิ่มจาก 8 ขั้นที่ขอมา ลบออกได้ถ้าไม่ใช้
+</div>
+
+<header class="cover">
+  <div class="k">HOW WE WORK · กระบวนการทำงานของทีมพัฒนา</div>
+  <h1>🤝 เราทำงานอย่างไร — จากความต้องการของท่าน สู่ระบบที่ใช้งานจริง</h1>
+  <div class="sub">เอกสารนี้อธิบายขั้นตอนที่ทีมงานใช้ในการพัฒนาระบบสารสนเทศโรงพยาบาล ตั้งแต่การเก็บความต้องการจากผู้ใช้หน้างาน
+  จนถึงการเปิดใช้งานจริงและส่งมอบ — เพื่อให้ทุกฝ่ายเห็นภาพเดียวกันว่า <b>ในแต่ละช่วงทีมงานทำอะไร โรงพยาบาลต้องช่วยอะไร และจะได้รับอะไรกลับไป</b></div>
+  <div class="pills">
+    <span class="pill">8 ขั้นตอน</span>
+    <span class="pill">3 จุดยืนยันร่วมกัน (ลงนาม)</span>
+    <span class="pill">ไม่พัฒนาสิ่งที่ยังไม่ได้ยืนยัน</span>
+    <span class="pill">ผู้ใช้จริงเป็นผู้ตัดสินว่า “ผ่าน”</span>
+  </div>
+</header>
+
+<!-- ============ ภาพรวม ============ -->
+<section>
+  <h2>ภาพรวมกระบวนการในหน้าเดียว</h2>
+  <div class="svgwrap">
+  <svg viewBox="0 0 1180 330" width="100%" height="330" role="img" aria-label="แผนภาพขั้นตอนการทำงาน 8 ขั้น พร้อมจุดยืนยัน 3 จุด">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#0d6e6e"/></marker>
+      <marker id="arL" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c0504d"/></marker>
+    </defs>
+    <g font-family="Sarabun,Segoe UI Thai,Tahoma,sans-serif">
+      <!-- แถบเฟส -->
+      <rect x="10" y="14" width="560" height="22" rx="6" fill="#e6f2f2"/>
+      <text x="290" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a5252">ช่วงที่ 1 · เข้าใจและตกลงความต้องการร่วมกัน</text>
+      <rect x="580" y="14" width="300" height="22" rx="6" fill="#e6f2f2"/>
+      <text x="730" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a5252">ช่วงที่ 2 · สร้างและพิสูจน์ว่าใช้ได้จริง</text>
+      <rect x="890" y="14" width="280" height="22" rx="6" fill="#e8f5ea"/>
+      <text x="1030" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#26663f">ช่วงที่ 3 · เตรียมคน เปิดระบบ ส่งมอบ</text>
+
+      <!-- 8 ขั้น -->
+      <g font-size="12" font-weight="700" fill="#0a5252" text-anchor="middle">
+        <rect x="10"  y="60" width="130" height="80" rx="11" fill="#fff" stroke="#0d6e6e" stroke-width="1.5"/>
+        <text x="75" y="85">① เก็บความต้องการ</text>
+        <text x="75" y="104" font-size="11" font-weight="400" fill="#41616b">ประชุมกับผู้ใช้หน้างาน</text>
+        <text x="75" y="121" font-size="11" font-weight="400" fill="#41616b">ทีละระบบงาน</text>
+
+        <rect x="155" y="60" width="130" height="80" rx="11" fill="#fff" stroke="#0d6e6e" stroke-width="1.5"/>
+        <text x="220" y="85">② วิเคราะห์</text>
+        <text x="220" y="104" font-size="11" font-weight="400" fill="#41616b">ระบบทำได้แล้ว / ตั้งค่า /</text>
+        <text x="220" y="121" font-size="11" font-weight="400" fill="#41616b">ต้องพัฒนาเพิ่ม</text>
+
+        <rect x="300" y="60" width="130" height="80" rx="11" fill="#fff" stroke="#0d6e6e" stroke-width="1.5"/>
+        <text x="365" y="85">③ จัดทำเอกสาร</text>
+        <text x="365" y="104" font-size="11" font-weight="400" fill="#41616b">Workflow · ข้อกำหนด</text>
+        <text x="365" y="121" font-size="11" font-weight="400" fill="#41616b">รายการสรุปยืนยัน</text>
+
+        <rect x="445" y="60" width="125" height="80" rx="11" fill="#fdf4e3" stroke="#c9821a" stroke-width="2"/>
+        <text x="507" y="85" fill="#8a5a10">④ ยืนยันร่วมกัน</text>
+        <text x="507" y="104" font-size="11" font-weight="400" fill="#7a5a2a">นำเสนอ · แก้ไข · ลงนาม</text>
+        <text x="507" y="122" font-size="10.5" font-weight="700" fill="#a08a5a">ลงนาม ❶</text>
+
+        <rect x="585" y="60" width="140" height="80" rx="11" fill="#fff" stroke="#0d6e6e" stroke-width="1.5"/>
+        <text x="655" y="85">⑤ ออกแบบ + พัฒนา</text>
+        <text x="655" y="104" font-size="11" font-weight="400" fill="#41616b">ดูหน้าจอตัวอย่างก่อน</text>
+        <text x="655" y="121" font-size="11" font-weight="400" fill="#41616b">แล้วพัฒนาเป็นรอบ</text>
+
+        <rect x="740" y="60" width="140" height="80" rx="11" fill="#fdf4e3" stroke="#c9821a" stroke-width="2"/>
+        <text x="810" y="85" fill="#8a5a10">⑥ ทดสอบ SIT → UAT</text>
+        <text x="810" y="104" font-size="11" font-weight="400" fill="#7a5a2a">ทีมทดสอบก่อน → ผู้ใช้ทดสอบ</text>
+        <text x="810" y="122" font-size="10.5" font-weight="700" fill="#a08a5a">ลงนาม ❷ รับผล UAT</text>
+
+        <rect x="895" y="60" width="125" height="80" rx="11" fill="#fff" stroke="#0d6e6e" stroke-width="1.5"/>
+        <text x="957" y="85">⑦ ฝึกอบรม</text>
+        <text x="957" y="104" font-size="11" font-weight="400" fill="#41616b">แยกตามกลุ่มผู้ใช้</text>
+        <text x="957" y="121" font-size="11" font-weight="400" fill="#41616b">คู่มือ · ลงมือทำจริง</text>
+
+        <rect x="1035" y="60" width="135" height="80" rx="11" fill="#e8f5ea" stroke="#2e7d4f" stroke-width="2"/>
+        <text x="1102" y="85" fill="#26663f">⑧ เปิดใช้จริง + ส่งมอบ</text>
+        <text x="1102" y="104" font-size="11" font-weight="400" fill="#3d7a55">Go-live · ดูแลหลังเปิด</text>
+        <text x="1102" y="122" font-size="10.5" font-weight="700" fill="#5a8f6f">ลงนาม ❸ ตรวจรับ</text>
+      </g>
+
+      <!-- ลูกศรเดินหน้า -->
+      <g stroke="#0d6e6e" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <line x1="141" y1="100" x2="153" y2="100"/>
+        <line x1="286" y1="100" x2="298" y2="100"/>
+        <line x1="431" y1="100" x2="443" y2="100"/>
+        <line x1="571" y1="100" x2="583" y2="100"/>
+        <line x1="726" y1="100" x2="738" y2="100"/>
+        <line x1="881" y1="100" x2="893" y2="100"/>
+        <line x1="1021" y1="100" x2="1033" y2="100"/>
+      </g>
+
+      <!-- ลูปย้อนกลับ -->
+      <g stroke="#c0504d" stroke-width="1.6" fill="none" marker-end="url(#arL)" stroke-dasharray="5 3">
+        <path d="M220,141 L220,168 L75,168 L75,142"/>
+        <path d="M507,141 L507,200 L365,200 L365,142"/>
+        <path d="M810,141 L810,232 L655,232 L655,142"/>
+        <path d="M1102,141 L1102,266 L220,266 L220,144"/>
+      </g>
+      <text x="147" y="164" text-anchor="middle" font-size="10" fill="#a5403c">ข้อมูลยังไม่พอ → นัดเก็บเพิ่มเฉพาะหัวข้อ</text>
+      <text x="436" y="196" text-anchor="middle" font-size="10" fill="#a5403c">ยังไม่ยืนยัน → แก้เอกสารแล้วนำเสนอใหม่</text>
+      <text x="732" y="228" text-anchor="middle" font-size="10" fill="#a5403c">ทดสอบไม่ผ่าน → แก้ไข แล้วทดสอบซ้ำจนผ่าน</text>
+      <text x="660" y="262" text-anchor="middle" font-size="10" fill="#a5403c">ความต้องการใหม่ / ขอเปลี่ยนหลังลงนาม → เข้ากระบวนการเปลี่ยนแปลง (วิเคราะห์ผลกระทบ → ตกลงร่วมกัน) ก่อนเสมอ</text>
+
+      <text x="10" y="300" font-size="10.5" fill="#7a8b96">เส้นทึบ = ทางเดินปกติ · เส้นประแดง = กรณีต้องย้อนกลับ · กรอบสีส้ม/เขียว = จุดที่ต้องมีการยืนยัน (ลงนาม) จากโรงพยาบาลก่อนไปต่อ</text>
+      <text x="10" y="318" font-size="10.5" fill="#7a8b96">ทำเป็นรอบ ๆ ทีละกลุ่มระบบงาน — ระบบงานที่ยืนยันแล้วเข้าสู่การพัฒนาได้ทันที ไม่ต้องรอให้ทุกระบบงานเสร็จพร้อมกัน</text>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<!-- ============ หลักการ ============ -->
+<section>
+  <h2>หลักการ 4 ข้อที่ทีมงานยึดตลอดโครงการ</h2>
+  <div class="principles">
+    <div class="pr"><div class="ic">🎧</div><h3>ฟังจากคนหน้างานจริง ไม่เดาแทน</h3>
+      <p>ความต้องการทุกข้อต้องมาจากผู้ที่ทำงานนั้นจริง ๆ สิ่งที่ยังไม่ชัดจะถูกบันทึกเป็น “คำถามค้าง” พร้อมชื่อผู้ตอบ ไม่ใช่ทีมงานสรุปเอง</p></div>
+    <div class="pr"><div class="ic">✍️</div><h3>ยืนยันก่อน แล้วค่อยพัฒนา</h3>
+      <p>เอกสารความต้องการที่โรงพยาบาลลงนามคือขอบเขตงานที่ทีมยึด — ไม่มีการเขียนโปรแกรมจากความเข้าใจที่ยังไม่ได้ยืนยัน</p></div>
+    <div class="pr"><div class="ic">🔍</div><h3>ทุกอย่างตรวจสอบย้อนกลับได้</h3>
+      <p>ฟังก์ชันทุกตัวในระบบสาวกลับไปหาความต้องการข้อที่ท่านให้ไว้ได้ เมื่อมีคำถามว่า “ทำไมระบบเป็นแบบนี้” ทีมงานตอบได้ด้วยหลักฐาน</p></div>
+    <div class="pr"><div class="ic">✅</div><h3>ผู้ใช้จริงเป็นผู้ตัดสินว่าผ่าน</h3>
+      <p>ระบบจะถือว่าพร้อมใช้เมื่อผู้ใช้ของโรงพยาบาลทดสอบตามงานจริงแล้วยอมรับ (UAT) ไม่ใช่เพราะทีมพัฒนาบอกว่าเสร็จ</p></div>
+  </div>
+</section>
+
+<!-- ============ รายละเอียดรายขั้น ============ -->
+<section>
+  <h2>รายละเอียดทีละขั้นตอน</h2>
+  <p class="legend">แต่ละขั้นอ่านเป็น <b>ทีมงานทำอะไร → ขอความร่วมมือจากโรงพยาบาล → สิ่งที่ท่านจะได้รับ</b> · แถบล่างคือเงื่อนไขว่าขั้นนั้นถือว่า “เสร็จ” เมื่อไร</p>
+
+  <!-- 0 -->
+  <div class="stage pre">
+    <div class="hd">
+      <div class="num">0</div>
+      <div class="ttl"><h3>เริ่มโครงการ <span class="prop">ข้อเสนอเพิ่ม</span></h3><div class="en">Kick-off — ตกลงวิธีทำงานร่วมกันก่อนเริ่ม</div></div>
+      <div class="goal"><b>เป้าหมาย</b>ทุกฝ่ายรู้ว่าใครเป็นใคร ติดต่อใคร และจะเจอกันเมื่อไร</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>ประชุมเปิดโครงการ นำเสนอแผนงานและขั้นตอนตามเอกสารนี้</li>
+        <li>ตกลงรอบรายงานความคืบหน้าต่อผู้บริหาร และช่องทางสื่อสารประจำ</li>
+        <li>จัดตารางประชุมเก็บความต้องการทีละระบบงานล่วงหน้า</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>แต่งตั้งผู้ประสานงานหลักของโรงพยาบาล 1 ท่าน</li>
+        <li>รายชื่อผู้ใช้หลัก (Key User) ของแต่ละหน่วยงาน ที่ตัดสินใจแทนหน่วยงานได้</li>
+        <li>ช่วงเวลาที่แต่ละหน่วยงานสะดวกให้เข้าพบ</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>แผนการดำเนินงานโครงการ</li>
+        <li>โครงสร้างการบริหารโครงการและผู้รับผิดชอบทั้ง 2 ฝ่าย</li>
+        <li>รายงานการประชุมเริ่มโครงการ</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> มีรายชื่อผู้ประสานงานและผู้ใช้หลักครบทุกหน่วยงาน และตารางประชุมเก็บความต้องการรอบแรกได้รับการยืนยันแล้ว</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="stage">
+    <div class="hd">
+      <div class="num">①</div>
+      <div class="ttl"><h3>เก็บความต้องการ</h3><div class="en">Requirement Gathering — ประชุมเชิงปฏิบัติการกับผู้ใช้หน้างาน ทีละระบบงาน</div></div>
+      <div class="goal"><b>เป้าหมาย</b>เข้าใจงานจริงของท่านให้ครบ ก่อนพูดถึงระบบ</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>เดินดูหน้างานจริงก่อน เพื่อเห็นการทำงานและเอกสารที่ใช้อยู่</li>
+        <li>ประชุมทีละระบบงาน (เช่น เวชระเบียน · ห้องตรวจ · ห้องยา · การเงิน) ครั้งละครึ่งวันถึงหนึ่งวัน</li>
+        <li>เดินขั้นตอนงานจริงทีละขั้น พร้อมเปิดระบบตั้งต้นให้ดูเทียบกันตรงหน้า</li>
+        <li>จดความต้องการตามคำพูดของผู้ใช้ และเก็บฟอร์ม/รายงานเดิมไว้เป็นหลักฐาน</li>
+        <li>สิ่งที่ยังตอบไม่ได้ในห้อง บันทึกเป็น “คำถามค้าง” พร้อมชื่อผู้ที่จะตอบ</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ผู้ที่ทำงานนั้นจริงเข้าร่วมประชุม (ไม่ใช่ตัวแทนที่ไม่ได้ใช้งาน)</li>
+        <li>ตัวอย่างฟอร์ม รายงาน และเอกสารที่ใช้อยู่ในปัจจุบัน</li>
+        <li>ผู้รับผิดชอบตอบคำถามค้างภายในเวลาที่ตกลงกัน</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>บันทึกความต้องการรายระบบงาน ระบุวันที่และผู้ให้ข้อมูล</li>
+        <li>รายการคำถามค้าง พร้อมผู้รับผิดชอบตอบ</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> เดินครบทุกหัวข้อของระบบงานนั้น · ทุกข้อมีวันที่และผู้ให้ข้อมูล · คำถามค้างทุกข้อมีผู้รับไปตอบ</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="stage">
+    <div class="hd">
+      <div class="num">②</div>
+      <div class="ttl"><h3>วิเคราะห์ความต้องการ</h3><div class="en">Requirement Analysis — เทียบสิ่งที่ท่านต้องการกับสิ่งที่ระบบทำได้</div></div>
+      <div class="goal"><b>เป้าหมาย</b>บอกได้ชัดว่าแต่ละข้อ “ได้เลย / ตั้งค่าได้ / ต้องพัฒนาเพิ่ม”</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>แยกบันทึกจากห้องประชุมออกเป็นความต้องการทีละข้อ เขียนใหม่ด้วยภาษากลางที่เข้าใจตรงกัน</li>
+        <li>เทียบแต่ละข้อกับความสามารถของระบบ แล้วจัดกลุ่ม:
+          <span class="badge b-fit">ระบบทำได้แล้ว</span> <span class="badge b-cfg">ตั้งค่าได้</span> <span class="badge b-gap">ต้องพัฒนาเพิ่ม</span> หรือ <span class="badge" style="background:#8fa3b1">นอกขอบเขตสัญญา</span></li>
+        <li>ตรวจความสอดคล้องระหว่างหน่วยงาน — ข้อมูลที่หน่วยงานหนึ่งบันทึกต้องไหลไปถึงหน่วยงานถัดไปได้</li>
+        <li>ตรวจกับขอบเขตในสัญญา หากข้อใดเกินขอบเขต จะแจ้งให้ทราบตั้งแต่ขั้นนี้ ไม่ปล่อยไปพบตอนท้าย</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ตอบคำถามเพิ่มเติมที่พบระหว่างวิเคราะห์</li>
+        <li>หากข้อมูลบางหัวข้อยังไม่พอ ขอนัดเก็บเพิ่มเฉพาะหัวข้อนั้น (ไม่ต้องประชุมใหม่ทั้งระบบงาน)</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>สรุปผลวิเคราะห์ความต้องการ (Fit Gap Summary) ระบุว่าแต่ละข้อจะได้อย่างไร</li>
+        <li>รายการที่ต้องตัดสินใจร่วมกัน เช่น ข้อที่ 2 หน่วยงานต้องการต่างกัน</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> ความต้องการทุกข้อถูกจัดกลุ่มแล้ว และไม่มีข้อใดที่ยังไม่รู้ว่า “ใครเป็นผู้ให้ข้อมูล”</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="stage">
+    <div class="hd">
+      <div class="num">③</div>
+      <div class="ttl"><h3>จัดทำเอกสารยืนยันความต้องการ</h3><div class="en">Requirement Specification — แปลงผลวิเคราะห์เป็นเอกสารที่อ่านแล้วเห็นภาพเดียวกัน</div></div>
+      <div class="goal"><b>เป้าหมาย</b>ท่านอ่านแล้วตอบได้ว่า “ใช่ นี่คือสิ่งที่เราต้องการ”</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>วาดขั้นตอนการทำงาน <b>ปัจจุบัน (AS-IS)</b> เทียบกับ <b>เมื่อใช้ระบบใหม่ (TO-BE)</b> ทีละระบบงาน</li>
+        <li>เขียนข้อกำหนดของระบบ (Business Rule / Functional Requirement) เป็นภาษาที่ผู้ใช้อ่านเข้าใจ พร้อมเกณฑ์ว่าจะถือว่า “ใช้ได้” เมื่อไร</li>
+        <li>จัดทำ<b>รายการสรุปยืนยัน</b>รายระบบงาน ระบุชัดว่า ทำอะไร · ไม่ทำอะไร · อะไรเลื่อนไประยะถัดไป</li>
+        <li>จัดทำเอกสารเทคนิคคู่ขนานสำหรับฝ่ายไอที เช่น สถาปัตยกรรมระบบ · การเชื่อมต่อระบบภายนอก · โครงสร้างฐานข้อมูล · แผนย้ายข้อมูลจากระบบเดิม</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ผู้ใช้หลักอ่านเอกสารล่วงหน้าก่อนวันนำเสนอ</li>
+        <li>ฝ่ายไอทีตรวจเอกสารเทคนิคในส่วนที่เกี่ยวกับระบบเดิมและเครือข่ายของโรงพยาบาล</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>แผนภาพขั้นตอนการทำงาน AS-IS / TO-BE ทุกระบบงาน</li>
+        <li>เอกสารข้อกำหนดของระบบ</li>
+        <li>รายการสรุปยืนยันรายระบบงาน</li>
+        <li>ชุดเอกสารเทคนิค (สถาปัตยกรรม · การเชื่อมต่อ · ฐานข้อมูล · แผนย้ายข้อมูล · สิทธิ์ผู้ใช้)</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> เอกสารครบทุกระบบงานในรอบนั้น และทุกข้อในเอกสารสาวกลับไปหาความต้องการในขั้น ① ได้</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="stage sign">
+    <div class="hd">
+      <div class="num">④</div>
+      <div class="ttl"><h3>ยืนยันความต้องการร่วมกัน <span class="sig">ลงนาม ❶</span></h3><div class="en">Requirement Sign-off — นำเสนอ รับข้อแก้ไข แล้วลงนามเป็นขอบเขตงานอย่างเป็นทางการ</div></div>
+      <div class="goal"><b>เป้าหมาย</b>ปิดความเข้าใจไม่ตรงกัน ก่อนที่จะเสียเวลาเขียนโปรแกรม</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>ประชุมนำเสนอรายระบบงาน เดินให้ดูทีละข้อว่า <b>จะได้อะไร</b> และ<b>อะไรที่ตกลงว่าไม่ทำ</b></li>
+        <li>รับข้อแก้ไข ปรับเอกสาร แล้วนำเสนอใหม่จนกว่าจะตรงกัน</li>
+        <li>ข้อที่ยังตัดสินไม่ได้ในวันนั้น แยกออกไปตัดสินรอบถัดไป ไม่ปล่อยให้ค้างจนถ่วงข้ออื่น</li>
+        <li>เก็บการยืนยันเป็นลายลักษณ์อักษร</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ผู้ใช้หลักของหน่วยงานนั้นเข้าร่วมและให้ความเห็นในห้อง</li>
+        <li>ผู้มีอำนาจลงนามยืนยันเอกสารความต้องการ</li>
+        <li>รับทราบว่า หลังลงนามแล้ว การเปลี่ยนแปลงจะเข้ากระบวนการเปลี่ยนแปลง (ดูหัวข้อ “เมื่อมีสิ่งไม่เป็นไปตามแผน”)</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li><b>เอกสารความต้องการฉบับลงนาม</b> — ใช้เป็นขอบเขตการพัฒนาและเป็นเกณฑ์ตอนทดสอบ UAT</li>
+        <li>บันทึกการประชุม และรายการที่ตกลงเลื่อนไประยะถัดไป</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>ผ่านจุดยืนยัน ❶ เมื่อ:</b> ยืนยันครบทุกข้อของระบบงานนั้น · รายการ “ไม่ทำ” ได้รับการสื่อสารและรับทราบแล้ว · ระบบงานที่ผ่านแล้วเข้าสู่การออกแบบได้ทันที ไม่ต้องรอระบบงานอื่น</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="stage">
+    <div class="hd">
+      <div class="num">⑤</div>
+      <div class="ttl"><h3>ออกแบบและพัฒนา</h3><div class="en">Design &amp; Development — เห็นหน้าจอตัวอย่างก่อน แล้วพัฒนาเป็นรอบสั้น ๆ</div></div>
+      <div class="goal"><b>เป้าหมาย</b>ท่านเห็นความคืบหน้าเป็นระยะ ไม่ใช่รอจนวันสุดท้าย</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>ออกแบบหน้าจอ (UX/UI) ตามเอกสารที่ลงนาม แล้วให้ผู้ใช้ดูหน้าจอตัวอย่าง<b>ก่อน</b>เริ่มเขียนโปรแกรม</li>
+        <li>พัฒนาเป็นรอบ (Sprint) รอบละ 2 สัปดาห์ แต่ละรอบมีเป้าหมายชัดเจนว่าจะได้ส่วนไหนของระบบ</li>
+        <li>เขียนชุดทดสอบควบคู่ไปกับการพัฒนา โดยอิงเกณฑ์ในเอกสารที่ลงนาม</li>
+        <li>รายงานความคืบหน้าต่อผู้บริหารตามรอบที่ตกลงกันในขั้น 0</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ให้ความเห็นต่อหน้าจอตัวอย่างภายในเวลาที่ตกลงกัน</li>
+        <li>เตรียมข้อมูลตั้งต้น (Master Data) เช่น รายการยา สิทธิการรักษา หน่วยงาน รายชื่อผู้ใช้และสิทธิ์</li>
+        <li>ฝ่ายไอทีเตรียมเครื่อง เครือข่าย และการเข้าถึงระบบเดิม/ระบบภายนอกที่ต้องเชื่อมต่อ</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>หน้าจอตัวอย่าง (Mockup) ที่ผู้ใช้ให้ความเห็นแล้ว</li>
+        <li>รายงานความคืบหน้ารายรอบ</li>
+        <li>ระบบบนเครื่องทดสอบ ให้เข้าดูได้ตั้งแต่ยังไม่เสร็จสมบูรณ์</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> ทุกข้อในเอกสารที่ลงนามถูกพัฒนาครบ และผ่านชุดทดสอบของทีมพัฒนาแล้ว</div>
+  </div>
+
+  <!-- 6 -->
+  <div class="stage sign">
+    <div class="hd">
+      <div class="num">⑥</div>
+      <div class="ttl"><h3>ทดสอบระบบ — SIT แล้วจึง UAT <span class="sig">ลงนาม ❷</span></h3><div class="en">System Integration Test → User Acceptance Test</div></div>
+      <div class="goal"><b>เป้าหมาย</b>พิสูจน์ว่าระบบใช้กับงานจริงของท่านได้ ก่อนเปิดใช้</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li><b>SIT — ทีมงานทดสอบเองก่อน:</b> ทดสอบทุกฟังก์ชันตามชุดทดสอบ · ทดสอบการเชื่อมต่อระบบภายนอก (เช่น ห้องปฏิบัติการ ภาพถ่ายรังสี สิทธิการรักษา) · ซ้อมย้ายข้อมูลจากระบบเดิมแล้วตรวจยอด (กรณีมีระบบเดิม)</li>
+        <li><b>UAT — ผู้ใช้จริงทดสอบ:</b> เตรียมสถานการณ์ทดสอบตามงานจริง (เช่น ผู้ป่วยใหม่ → ตรวจ → สั่งยา → ชำระเงิน) พร้อมแบบบันทึกผล และอยู่ประกบผู้ใช้ตลอดการทดสอบ</li>
+        <li>ข้อที่ไม่ผ่าน แก้ไขแล้วให้ทดสอบซ้ำ — ไม่นับว่าผ่านจนกว่าผู้ใช้จะยืนยัน</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ผู้ใช้จริงจากทุกหน่วยงานที่เกี่ยวข้อง สละเวลาเข้าทดสอบตามตาราง</li>
+        <li>ตัวอย่างข้อมูลจริง (ที่ปกปิดข้อมูลส่วนบุคคลแล้ว) สำหรับใช้ทดสอบ</li>
+        <li>ผู้มีอำนาจลงนามรับผลการทดสอบ UAT</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>รายงานผลทดสอบ SIT และผลทดสอบการเชื่อมต่อ/ย้ายข้อมูล</li>
+        <li>ชุดสถานการณ์ทดสอบ UAT พร้อมแบบบันทึกผล</li>
+        <li><b>รายงานผล UAT และเอกสารรับผลการทดสอบ</b></li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>ผ่านจุดยืนยัน ❷ เมื่อ:</b> ผู้ใช้ลงนามรับผล UAT · ข้อที่ยังค้างมีข้อตกลงชัดเจนว่าจะปิดเมื่อไรหรือย้ายไประยะถัดไป</div>
+  </div>
+
+  <!-- 7 -->
+  <div class="stage">
+    <div class="hd">
+      <div class="num">⑦</div>
+      <div class="ttl"><h3>ฝึกอบรมผู้ใช้</h3><div class="en">Training — เตรียมคนให้พร้อมก่อนวันเปิดใช้จริง</div></div>
+      <div class="goal"><b>เป้าหมาย</b>วันเปิดใช้จริง ผู้ใช้ทุกคนเคยลงมือทำบนระบบมาแล้ว</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>อบรมแยกตามกลุ่มผู้ใช้/หน่วยงาน เนื้อหาเฉพาะงานที่กลุ่มนั้นใช้จริง</li>
+        <li>ลงมือทำจริงบนระบบสำหรับฝึก ตามสถานการณ์เดียวกับที่ใช้ทดสอบ UAT</li>
+        <li>อบรมผู้ดูแลระบบของโรงพยาบาลแยกต่างหาก (การตั้งค่า สิทธิ์ผู้ใช้ การดูแลประจำวัน)</li>
+        <li>สร้างผู้ใช้ตัวแทน (Super User) ประจำหน่วยงาน ให้ช่วยเพื่อนร่วมงานได้หลังทีมถอนตัว <span class="prop">ข้อเสนอเพิ่ม</span></li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>จัดตารางปล่อยตัวผู้ใช้เข้าอบรมโดยไม่กระทบการให้บริการ</li>
+        <li>ห้องอบรมและเครื่องคอมพิวเตอร์ตามจำนวนผู้เข้าอบรม</li>
+        <li>เสนอชื่อผู้ใช้ตัวแทนประจำหน่วยงาน</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>คู่มือผู้ใช้แยกตามกลุ่มงาน และคู่มือผู้ดูแลระบบ</li>
+        <li>บันทึกการอบรม รายชื่อผู้เข้าอบรม และผลการประเมิน</li>
+        <li>เอกสาร/วิดีโอสำหรับทบทวนหลังอบรม</li>
+      </ul></div>
+    </div>
+    <div class="dod"><b>เสร็จเมื่อ:</b> ผู้ใช้ทุกกลุ่มงานผ่านการอบรมครบ และผู้ใช้ตัวแทนแต่ละหน่วยงานพร้อมช่วยเหลือเพื่อนร่วมงานได้</div>
+  </div>
+
+  <!-- 8 -->
+  <div class="stage sign" style="border-left-color:#2e7d4f;background:#f7fcf8">
+    <div class="hd" style="background:#e8f5ea">
+      <div class="num" style="background:#2e7d4f">⑧</div>
+      <div class="ttl"><h3 style="color:#26663f">เปิดใช้งานจริง และส่งมอบ <span class="sig" style="background:#2e7d4f">ลงนาม ❸ ตรวจรับ</span></h3><div class="en">Go-live · Hypercare · Handover</div></div>
+      <div class="goal"><b>เป้าหมาย</b>โรงพยาบาลทำงานบนระบบใหม่ได้ครบทุกจุดบริการ โดยไม่ต้องกลับไปใช้ระบบเดิม</div>
+    </div>
+    <div class="io">
+      <div><h4>ทีมงานทำอะไร</h4><ul>
+        <li>จัดทำแผนเปิดใช้งาน (Go-live Plan) พร้อม<b>แผนถอยกลับ</b>หากพบปัญหารุนแรง</li>
+        <li>ย้ายข้อมูลจริงจากระบบเดิม ตรวจยอดร่วมกับโรงพยาบาลก่อนเปิด</li>
+        <li>เปิดใช้ทีละจุดบริการ/ทีละระยะตามแผน แทนการเปิดพร้อมกันทั้งหมด (กรณีมีหลายจุดบริการ)</li>
+        <li>ทีมประจำหน้างานช่วงแรกหลังเปิด (Hypercare) รับปัญหาและแก้ไขรายวัน <span class="prop">ข้อเสนอเพิ่ม</span></li>
+        <li>รวบรวมเอกสารส่งมอบตามงวดงานในสัญญา และนำเสนอต่อคณะกรรมการตรวจรับ</li>
+      </ul></div>
+      <div class="ask"><h4>ขอความร่วมมือจากโรงพยาบาล</h4><ul>
+        <li>ตัดสินใจร่วมกันเรื่องวันเปิดใช้ และช่วงเวลาที่ยอมรับได้หากต้องหยุดระบบเดิม</li>
+        <li>ผู้ประสานงานหน้างานแต่ละหน่วยในช่วงเปิดระบบ</li>
+        <li>คณะกรรมการตรวจรับงานตามสัญญา</li>
+      </ul></div>
+      <div class="out"><h4>สิ่งที่ท่านจะได้รับ</h4><ul>
+        <li>ระบบที่ใช้งานจริง พร้อมข้อมูลที่ย้ายมาครบตามเกณฑ์ที่ตกลง</li>
+        <li>บันทึกการเปิดใช้งาน และรายงานปัญหาพร้อมการแก้ไขช่วง Hypercare</li>
+        <li>ชุดเอกสารส่งมอบครบตามงวดงาน และหนังสือตรวจรับ</li>
+        <li>เข้าสู่ระยะรับประกันและบำรุงรักษาตามสัญญา</li>
+      </ul></div>
+    </div>
+    <div class="dod" style="background:#f2f9f4"><b style="color:#26663f">ผ่านจุดยืนยัน ❸ เมื่อ:</b> ผู้ใช้ทำงานได้ครบทุกจุดบริการโดยไม่ต้องกลับไปใช้ระบบเดิม · ปัญหาที่ค้างมีเจ้าของและกำหนดแก้ · คณะกรรมการตรวจรับลงนามรับงาน</div>
+  </div>
+</section>
+
+<!-- ============ 3 จุดยืนยัน ============ -->
+<section>
+  <h2>3 จุดที่ต้องมีการยืนยันจากโรงพยาบาลก่อนไปต่อ</h2>
+  <p class="legend">ทีมงานจะไม่ข้ามจุดเหล่านี้ เพราะเป็นจุดที่ทำให้ทั้งสองฝ่ายมั่นใจว่าเดินไปในทางเดียวกัน</p>
+  <table>
+    <thead><tr><th style="width:90px">จุดยืนยัน</th><th style="width:120px">อยู่ที่ขั้น</th><th>ท่านยืนยันอะไร</th><th>มีผลอย่างไรต่อจากนี้</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><span class="sig">❶</span></td><td>④ ยืนยันความต้องการ</td><td>“นี่คือสิ่งที่เราต้องการ และรับทราบสิ่งที่จะไม่ทำ”</td><td>กลายเป็นขอบเขตการพัฒนา และเกณฑ์ที่ใช้ตัดสินตอน UAT · การเปลี่ยนแปลงหลังจากนี้เข้ากระบวนการเปลี่ยนแปลง</td></tr>
+      <tr><td class="c"><span class="sig">❷</span></td><td>⑥ รับผล UAT</td><td>“ผู้ใช้ทดสอบตามงานจริงแล้ว ยอมรับว่าใช้ได้”</td><td>เข้าสู่การอบรมและเตรียมเปิดใช้จริง · ข้อที่ค้างมีข้อตกลงว่าจะปิดเมื่อไร</td></tr>
+      <tr><td class="c"><span class="sig" style="background:#2e7d4f">❸</span></td><td>⑧ ตรวจรับงาน</td><td>“ระบบเปิดใช้จริงแล้ว และเอกสารส่งมอบครบตามสัญญา”</td><td>ปิดงวดงาน · เข้าสู่ระยะรับประกันและบำรุงรักษา</td></tr>
+    </tbody>
+  </table>
+  <div class="signbox"><b>ทำไมต้องมี 3 จุดนี้:</b> ความผิดพลาดที่แพงที่สุดในโครงการระบบสารสนเทศ คือการพบว่า “เข้าใจไม่ตรงกัน” หลังจากเขียนโปรแกรมไปแล้ว
+  จุดยืนยัน ❶ ป้องกันเรื่องนี้ตั้งแต่ต้น · จุด ❷ ให้ผู้ใช้จริงเป็นผู้ตัดสิน ไม่ใช่ทีมพัฒนา · จุด ❸ ปิดงานอย่างเป็นทางการโดยมีหลักฐานครบ</div>
+</section>
+
+<!-- ============ เมื่อไม่เป็นไปตามแผน ============ -->
+<section>
+  <h2>เมื่อมีสิ่งไม่เป็นไปตามแผน — เราจัดการอย่างไร</h2>
+  <div class="loopbox"><b>ข้อมูลจากการประชุมยังไม่พอ</b> (พบตอนวิเคราะห์ ②) → นัดเก็บเพิ่มเฉพาะหัวข้อที่ขาด ไม่ต้องประชุมใหม่ทั้งระบบงาน</div>
+  <div class="loopbox"><b>ผู้ใช้ยังไม่ยืนยันเอกสาร</b> (ตอน ④) → ทีมงานปรับเอกสาร ③ แล้วนำเสนอใหม่ · ข้อที่ตัดสินไม่ได้ แยกไปรอบถัดไป เพื่อให้ข้ออื่นเดินหน้าต่อได้</div>
+  <div class="loopbox"><b>ทดสอบไม่ผ่าน</b> (ตอน ⑥) → แก้ไขแล้วให้ทดสอบซ้ำ · หากสาเหตุคือ “เข้าใจความต้องการไม่ตรงกัน” ไม่ใช่ข้อผิดพลาดของโปรแกรม จะย้อนกลับไปทบทวนเอกสารร่วมกัน และบันทึกเหตุผลไว้</div>
+  <div class="loopbox"><b>ต้องการเปลี่ยนแปลงหลังลงนาม หรือมีความต้องการใหม่ระหว่างทาง</b> → เข้ากระบวนการเปลี่ยนแปลง (Change Request) ทุกครั้ง แม้จะดูเป็นเรื่องเล็ก
+    เพื่อให้ทั้งสองฝ่ายเห็นผลกระทบก่อนตัดสินใจ ไม่ใช่ทีมงานรับปากไปก่อนแล้วกระทบงานอื่นทีหลัง
+    <div class="crflow">
+      <span>1. บันทึกคำขอ</span><i>→</i>
+      <span>2. ทีมงานประเมินผลกระทบ: ขอบเขต · เวลา · ค่าใช้จ่าย · ระบบงานอื่นที่กระทบ</span><i>→</i>
+      <span>3. เสนอทางเลือกและตกลงร่วมกัน</span><i>→</i>
+      <span>4. ปรับเอกสารและแผน แล้วจึงลงมือ</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ เอกสารที่ได้รับ ============ -->
+<section>
+  <h2>เอกสารที่ท่านจะได้รับตลอดโครงการ</h2>
+  <div class="tblscroll">
+  <table class="docs">
+    <thead><tr><th style="width:110px">ขั้น</th><th>เอกสาร / สิ่งส่งมอบ</th><th style="width:260px">ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td class="c">0</td><td>แผนการดำเนินงานโครงการ · โครงสร้างการบริหารโครงการ · รายงานการประชุมเริ่มโครงการ</td><td>รู้ว่าจะเจอกันเมื่อไร ใครรับผิดชอบอะไร</td></tr>
+      <tr><td class="c">① ②</td><td>บันทึกความต้องการรายระบบงาน · สรุปผลวิเคราะห์ความต้องการ (Fit Gap Summary)</td><td>หลักฐานว่าความต้องการมาจากใคร และจะได้อย่างไร</td></tr>
+      <tr><td class="c">③</td><td>แผนภาพขั้นตอนการทำงาน AS-IS / TO-BE · เอกสารข้อกำหนดของระบบ · รายการสรุปยืนยัน</td><td>ใช้อ่านและยืนยันร่วมกันในขั้น ④</td></tr>
+      <tr><td class="c">③</td><td>เอกสารเทคนิค: สถาปัตยกรรมระบบ · ข้อกำหนดการเชื่อมต่อ (API) · โครงสร้างฐานข้อมูล · พจนานุกรมข้อมูล · แผนย้ายข้อมูล · ตารางสิทธิ์ผู้ใช้</td><td>ฝ่ายไอทีใช้ดูแลระบบต่อในระยะยาว</td></tr>
+      <tr><td class="c">④</td><td><b>เอกสารความต้องการฉบับลงนาม</b> · บันทึกการประชุมยืนยัน</td><td>ขอบเขตงานอย่างเป็นทางการ</td></tr>
+      <tr><td class="c">⑤</td><td>หน้าจอตัวอย่าง · รายงานความคืบหน้ารายรอบ</td><td>เห็นความคืบหน้าเป็นระยะ</td></tr>
+      <tr><td class="c">⑥</td><td>รายงานผล SIT · ผลทดสอบการเชื่อมต่อและย้ายข้อมูล · ชุดสถานการณ์ทดสอบ UAT · <b>รายงานผล UAT ฉบับลงนาม</b></td><td>หลักฐานว่าระบบผ่านการพิสูจน์แล้ว</td></tr>
+      <tr><td class="c">⑦</td><td>คู่มือผู้ใช้รายกลุ่มงาน · คู่มือผู้ดูแลระบบ · บันทึกการอบรมและรายชื่อผู้เข้าอบรม</td><td>ผู้ใช้ทบทวนได้เอง และใช้อบรมคนใหม่ในอนาคต</td></tr>
+      <tr><td class="c">⑧</td><td>แผนเปิดใช้งานและแผนถอยกลับ · บันทึกการเปิดใช้งาน · รายงานปัญหาช่วง Hypercare · <b>ชุดเอกสารส่งมอบตามงวดงาน</b></td><td>ประกอบการตรวจรับและเข้าสู่ระยะรับประกัน</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">รายการและชื่อเอกสารที่ส่งมอบจริงเป็นไปตามงวดงานในสัญญาของแต่ละแห่ง</p>
+</section>
+
+<!-- ============ การสื่อสาร ============ -->
+<section>
+  <h2>เราคุยกันอย่างไรระหว่างโครงการ</h2>
+  <div class="principles">
+    <div class="pr"><div class="ic">📣</div><h3>รายงานผู้บริหารเป็นรอบ</h3><p>ทีมงานนำเสนอความคืบหน้า ปัญหา และเรื่องที่ต้องตัดสินใจต่อผู้บริหารโรงพยาบาลตามรอบที่ตกลงกันตั้งแต่เริ่มโครงการ</p></div>
+    <div class="pr"><div class="ic">🧑‍💼</div><h3>ผู้ประสานงานหลักฝ่ายละ 1 คน</h3><p>ทุกคำถาม นัดหมาย และเอกสาร ผ่านผู้ประสานงานหลักของแต่ละฝ่าย เพื่อไม่ให้ข้อมูลตกหล่นหรือขัดกัน</p></div>
+    <div class="pr"><div class="ic">📝</div><h3>ทุกการตัดสินใจมีบันทึก</h3><p>ข้อตกลงจากการประชุมทุกครั้งถูกบันทึกและส่งให้ผู้เข้าร่วมทบทวน สิ่งที่ไม่มีในบันทึกถือว่ายังไม่ได้ตกลง</p></div>
+    <div class="pr"><div class="ic">🚨</div><h3>ปัญหาแจ้งได้ทันที</h3><p>มีช่องทางแจ้งปัญหาที่ตกลงกันไว้ พร้อมระดับความเร่งด่วนและเวลาตอบสนองตามสัญญา ทั้งระหว่างพัฒนาและหลังเปิดใช้</p></div>
+  </div>
+</section>
+
+<footer>
+  กระบวนการทำงานของทีมพัฒนา — ฉบับสำหรับโรงพยาบาล · 8 ขั้นตอน · 3 จุดยืนยันร่วมกัน<br>
+  ปรับปรุง 14 ก.ย. 2569
+</footer>
+
+</div>
+<script src="nav.js"></script>
+</body>
+</html>
