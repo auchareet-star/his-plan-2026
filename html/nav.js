@@ -66,6 +66,8 @@ var AY_PAGES = [
     d:'Gantt แผนหน้าเดียวสำหรับนำเสนอ — เมืองสมุทร' },
   { f:'gantt-slide-msm-rev1.html', t:'Gantt ปรับเลื่อนครั้งที่ 1 (สไลด์)', g:'timeline', s:'msm', b:'gantt-slide-rev1', k:'slide',
     d:'Gantt เมืองสมุทรฉบับปรับเลื่อนครั้งที่ 1 (ณ 2 ต.ค. 69) เทียบแผนเดิม — Fit Gap จบ ต.ค. · Dev จบ ธ.ค. · Go-live ก.พ. 70' },
+  { f:'gantt-slide-msm-rev2.html', t:'Gantt แผนเร่ง เม.ย. 70 (สไลด์)', g:'timeline', s:'msm', b:'gantt-slide-rev2', k:'slide',
+    d:'Gantt เมืองสมุทรแผนเร่ง (ปรับ 14 ธ.ค. 69) เทียบครั้งที่ 1 — Dev/Test จบ 15 ก.พ. · เปิดใช้ 23 มี.ค. · งวด 3 เริ่ม 5 พ.ค. ครบสาขา ~1 มิ.ย. 70' },
   { f:'gantt-fitgap-2site.html', t:'Gantt Fit Gap → Dev (2 Site)', g:'timeline', s:'all', b:'gantt-fg',
     d:'Gantt เส้นทาง Fit Gap → UX/UI → Dev วางซ้อน 2 ไซต์ในหน้าเดียว' },
 
